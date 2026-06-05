@@ -1,0 +1,395 @@
+{
+  "id": "proj_fullstack-clinica-odontologica-funil-leads-cadas_030fd36d",
+  "name": "fullstack clinica odontologica funil leads, cadastro p",
+  "kind": "fullstack",
+  "status": "created",
+  "summary": "Melhoria aplicada: Eleve o visual para nivel SaaS premium 2026, adicione microinteracoes, CTA claro e mantenha os testes passando.",
+  "engineering": {
+    "version": 2,
+    "createdAt": "2026-06-05T19:17:38.560Z",
+    "projectName": "fullstack clinica odontologica funil leads, cadastro p",
+    "kind": "fullstack",
+    "domain": "health",
+    "model": {
+      "router": "nexus-engineering-router-v1",
+      "selected": "gpt-4o-mini",
+      "roles": {
+        "architect": "gpt-4o-mini",
+        "coder": "gpt-4o-mini",
+        "designer": "gpt-4o-mini",
+        "tester": "gpt-4o-mini"
+      },
+      "reason": "conversion page needs research, copy and visual quality",
+      "policy": "Pick the strongest configured model for architecture first, then use coding, design and test roles for the build loop."
+    },
+    "referencePack": {
+      "requiredBeforeBuild": true,
+      "sourcesToCheck": [
+        "Official company identity and local business details when provided by the user.",
+        "Google/Maps reputation signals, competitors and service language when external search is available.",
+        "Existing project files, docs/nexus-project-memory.md and previous publish status before improvements."
+      ],
+      "references": [
+        "Replit Agent workspace pattern: chat, preview, files, terminal, publish status and checkpoint history.",
+        "Modern SaaS 2026 pattern: clear hierarchy, responsive grid, strong CTA, live data states and subtle motion.",
+        "Conversion pattern: specific promise, proof, objections, FAQ, final CTA and fast contact action.",
+        "Dental clinic references: humanized care, treatments, Google rating, emergency/contact CTA and local trust.",
+        "Clinic SaaS references: lead intake, appointments, patient profile, treatment stages and WhatsApp follow-up."
+      ],
+      "qualityBar": [
+        "Specific copy for the business or product, never generic filler.",
+        "At least one real interaction path: form, WhatsApp, API action, Supabase activity or dashboard event.",
+        "Preview must look like a usable product screen, not a placeholder.",
+        "Deploy readiness must be verified before presenting the external URL as client-ready."
+      ]
+    },
+    "tools": [
+      {
+        "id": "context_research",
+        "stage": "Research",
+        "purpose": "Prepare company, market, competitor and reference context before writing files.",
+        "order": 1
+      },
+      {
+        "id": "product_architect",
+        "stage": "Plan",
+        "purpose": "Turn the request into screens, entities, routes, file map and acceptance criteria.",
+        "order": 2
+      },
+      {
+        "id": "filesystem_builder",
+        "stage": "Build",
+        "purpose": "Create real project files, configs, docs and editable source code.",
+        "order": 3
+      },
+      {
+        "id": "supabase_schema",
+        "stage": "Database",
+        "purpose": "Model Supabase tables, activity logs, env example and integration notes.",
+        "order": 4
+      },
+      {
+        "id": "visual_quality",
+        "stage": "Design",
+        "purpose": "Check hierarchy, responsiveness, copy, CTA and premium 2026 polish.",
+        "order": 5
+      },
+      {
+        "id": "terminal_validator",
+        "stage": "Validate",
+        "purpose": "Run smoke tests and syntax checks with logs stored in the manifest.",
+        "order": 6
+      },
+      {
+        "id": "self_repair",
+        "stage": "Repair",
+        "purpose": "Iterate up to five cycles when validation fails.",
+        "order": 7
+      },
+      {
+        "id": "preview_inspector",
+        "stage": "Preview",
+        "purpose": "Open the generated preview and keep it connected to project memory.",
+        "order": 8
+      },
+      {
+        "id": "github_release",
+        "stage": "Version",
+        "purpose": "Prepare a repository without secrets and record GitHub delivery steps.",
+        "order": 9
+      },
+      {
+        "id": "render_publisher",
+        "stage": "Deploy",
+        "purpose": "Create or reuse Render deployment, warm the public URL and verify readiness.",
+        "order": 10
+      }
+    ],
+    "agents": [
+      {
+        "id": "nexus-researcher",
+        "name": "Nexus Researcher",
+        "role": "Find context, risks, references and conversion language.",
+        "order": 1
+      },
+      {
+        "id": "nexus-product-architect",
+        "name": "Nexus Product Architect",
+        "role": "Define product scope, data model, routes and user journeys.",
+        "order": 2
+      },
+      {
+        "id": "nexus-frontend-designer",
+        "name": "Nexus Frontend Designer",
+        "role": "Raise visual quality, animations, responsiveness and UI states.",
+        "order": 3
+      },
+      {
+        "id": "nexus-backend-engineer",
+        "name": "Nexus Backend Engineer",
+        "role": "Create APIs, health checks, persistence and integration contracts.",
+        "order": 4
+      },
+      {
+        "id": "nexus-database-engineer",
+        "name": "Nexus Database Engineer",
+        "role": "Design Supabase schema, seeds, policies and env rules.",
+        "order": 5
+      },
+      {
+        "id": "nexus-test-engineer",
+        "name": "Nexus Test Engineer",
+        "role": "Run smoke checks, syntax validation and repair loops.",
+        "order": 6
+      },
+      {
+        "id": "nexus-deploy-engineer",
+        "name": "Nexus Deploy Engineer",
+        "role": "Prepare GitHub, Render, public URL checks and publish notes.",
+        "order": 7
+      },
+      {
+        "id": "nexus-security-reviewer",
+        "name": "Nexus Security Reviewer",
+        "role": "Keep secrets out of the project and protect deploy files.",
+        "order": 8
+      },
+      {
+        "id": "nexus-project-memory",
+        "name": "Nexus Project Memory",
+        "role": "Preserve project-specific context for future improvements.",
+        "order": 9
+      },
+      {
+        "id": "nexus-delivery-lead",
+        "name": "Nexus Delivery Lead",
+        "role": "Summarize what changed and what is ready for the user.",
+        "order": 10
+      }
+    ],
+    "projectMemory": {
+      "conversationId": "project_fullstack-clinica-odontologica-funil-leads-cadas",
+      "rule": "Every improvement request must read docs/nexus-project-memory.md and update the same workspace."
+    },
+    "executionPhases": [
+      {
+        "id": "research",
+        "label": "Research",
+        "expectedOutput": "Context, constraints and references."
+      },
+      {
+        "id": "plan",
+        "label": "Plan",
+        "expectedOutput": "Architecture, file map and acceptance criteria."
+      },
+      {
+        "id": "build",
+        "label": "Build",
+        "expectedOutput": "Frontend, backend, database and docs files."
+      },
+      {
+        "id": "validate",
+        "label": "Validate",
+        "expectedOutput": "Smoke tests, syntax checks and repair notes."
+      },
+      {
+        "id": "preview",
+        "label": "Preview",
+        "expectedOutput": "Client-visible preview connected to the workspace."
+      },
+      {
+        "id": "publish",
+        "label": "Publish",
+        "expectedOutput": "GitHub/Render readiness and public URL monitor."
+      }
+    ],
+    "acceptanceCriteria": [
+      "Create real editable source files, not only a placeholder preview.",
+      "Ship a Supabase schema and environment example for the project database.",
+      "Expose a visual preview that matches the requested domain.",
+      "Run smoke tests and syntax checks up to five cycles.",
+      "Keep every project attached to its own memory, files, preview and publish pipeline.",
+      "Never commit secrets or frontend API keys into generated files.",
+      "Provide a production start command so Render can serve the built frontend and API.",
+      "Provide /health and at least one API route for backend verification."
+    ]
+  },
+  "plan": [
+    "Entender o pedido: Crie um fullstack para clinica odontologica com funil de leads, cadastro de pacientes, dashboard de agendamentos, API, Supabase, visual SaaS moderno, testes e deploy.",
+    "Preparar pesquisa externa, Maps, reputação e concorrentes quando houver empresa/local",
+    "Modelar o produto como Operacao de saude",
+    "Criar estrutura do projeto com README, scripts, ferramentas e organização de pastas",
+    "Adicionar Supabase como banco padrao com schema SQL e env",
+    "Gerar interface principal e dados iniciais",
+    "Criar testes de smoke e validar ate 5 ciclos",
+    "Preparar preview, editor de arquivos, publish e ZIP"
+  ],
+  "events": [
+    {
+      "id": "a838b722",
+      "label": "Pedido recebido",
+      "status": "done",
+      "detail": "Crie um fullstack para clinica odontologica com funil de leads, cadastro de pacientes, dashboard de agendamentos, API, Supabase, visual SaaS moderno, testes e deploy.",
+      "at": "2026-06-05T19:17:38.560Z"
+    },
+    {
+      "id": "855e590b",
+      "label": "Modelo escolhido",
+      "status": "done",
+      "detail": "gpt-4o-mini - conversion page needs research, copy and visual quality",
+      "at": "2026-06-05T19:17:38.560Z"
+    },
+    {
+      "id": "c7bf19ab",
+      "label": "Plano montado",
+      "status": "done",
+      "detail": "Entender o pedido: Crie um fullstack para clinica odontologica com funil de leads, cadastro de pacientes, dashboard de agendamentos, API, Supabase, visual SaaS moderno, testes e deploy. | Preparar pesquisa externa, Maps, reputação e concorrentes quando houver empresa/local | Modelar o produto como Operacao de saude | Criar estrutura do projeto com README, scripts, ferramentas e organização de pastas | Adicionar Supabase como banco padrao com schema SQL e env | Gerar interface principal e dados iniciais | Criar testes de smoke e validar ate 5 ciclos | Preparar preview, editor de arquivos, publish e ZIP",
+      "at": "2026-06-05T19:17:38.560Z"
+    },
+    {
+      "id": "fb17eba6",
+      "label": "Agentes auxiliares",
+      "status": "done",
+      "detail": "Nexus Researcher, Nexus Product Architect, Nexus Frontend Designer, Nexus Backend Engineer, Nexus Database Engineer, Nexus Test Engineer",
+      "at": "2026-06-05T19:17:38.560Z"
+    },
+    {
+      "id": "86be06a5",
+      "label": "Ferramentas ativadas",
+      "status": "done",
+      "detail": "Research, Plan, Build, Database, Design, Validate",
+      "at": "2026-06-05T19:17:38.560Z"
+    },
+    {
+      "id": "194a594a",
+      "label": "Referencias preparadas",
+      "status": "done",
+      "detail": "Replit Agent workspace pattern: chat, preview, files, terminal, publish status and checkpoint history. | Modern SaaS 2026 pattern: clear hierarchy, responsive grid, strong CTA, live data states and subtle motion. | Conversion pattern: specific promise, proof, objections, FAQ, final CTA and fast contact action. | Dental clinic references: humanized care, treatments, Google rating, emergency/contact CTA and local trust.",
+      "at": "2026-06-05T19:17:38.560Z"
+    },
+    {
+      "id": "2609152c",
+      "label": "Workspace criado",
+      "status": "done",
+      "detail": "proj_fullstack-clinica-odontologica-funil-leads-cadas_030fd36d",
+      "at": "2026-06-05T19:17:38.560Z"
+    },
+    {
+      "id": "b500947c",
+      "label": "Arquivos gerados",
+      "status": "done",
+      "detail": "19 arquivos preparados",
+      "at": "2026-06-05T19:17:38.608Z"
+    },
+    {
+      "id": "59d40da1",
+      "label": "Testes executados",
+      "status": "done",
+      "detail": "1/5 ciclo(s)",
+      "at": "2026-06-05T19:17:38.806Z"
+    },
+    {
+      "id": "424019ef",
+      "label": "Preview e ZIP prontos",
+      "status": "done",
+      "detail": "Projeto disponivel para abrir, editar e exportar",
+      "at": "2026-06-05T19:17:38.806Z"
+    },
+    {
+      "id": "5c6c4e25",
+      "label": "Edicao manual salva",
+      "status": "done",
+      "detail": "docs/nexus-capabilities.json",
+      "at": "2026-06-05T19:17:39.030Z"
+    },
+    {
+      "id": "967e90ee",
+      "label": "Testes apos edicao",
+      "status": "done",
+      "detail": "1/5 ciclo(s)",
+      "at": "2026-06-05T19:17:39.030Z"
+    },
+    {
+      "id": "7b6badb6",
+      "label": "Melhoria recebida",
+      "status": "done",
+      "detail": "Eleve o visual para nivel SaaS premium 2026, adicione microinteracoes, CTA claro e mantenha os testes passando.",
+      "at": "2026-06-05T19:17:39.061Z"
+    },
+    {
+      "id": "c997a269",
+      "label": "Arquivos lidos",
+      "status": "done",
+      "detail": "Project memory, manifest and priority source files",
+      "at": "2026-06-05T19:17:39.061Z"
+    },
+    {
+      "id": "ae86d447",
+      "label": "Alteracoes aplicadas",
+      "status": "done",
+      "detail": "docs/nexus-project-memory.md, docs/nexus-project-memory.json, docs/improvements, src/data/agentImprovements.js, public/index.html, README.md",
+      "at": "2026-06-05T19:17:39.075Z"
+    },
+    {
+      "id": "c4d22dc3",
+      "label": "Testes da melhoria",
+      "status": "done",
+      "detail": "1/5 ciclo(s)",
+      "at": "2026-06-05T19:17:39.253Z"
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "attempts": 1,
+    "repaired": false,
+    "logs": [
+      {
+        "attempt": 1,
+        "stage": "smoke",
+        "command": "C:\\Program Files\\nodejs\\node.exe tests/smoke.test.mjs",
+        "ok": true,
+        "status": 0,
+        "output": "Agent Nexus smoke ok",
+        "repairedFiles": []
+      },
+      {
+        "attempt": 1,
+        "stage": "api-syntax",
+        "command": "C:\\Program Files\\nodejs\\node.exe --check api/server.js",
+        "ok": true,
+        "status": 0,
+        "output": ""
+      }
+    ]
+  },
+  "downloadUrl": "/api/agent-nexus/projects/proj_fullstack-clinica-odontologica-funil-leads-cadas_030fd36d/download",
+  "previewUrl": "/api/agent-nexus/projects/proj_fullstack-clinica-odontologica-funil-leads-cadas_030fd36d/preview",
+  "createdAt": "2026-06-05T19:17:38.806Z",
+  "files": [
+    ".env.example",
+    ".gitignore",
+    "api/server.js",
+    "docs/architecture.md",
+    "docs/improvements/2026-06-05t19-17-39-067z.md",
+    "docs/nexus-acceptance-tests.md",
+    "docs/nexus-capabilities.json",
+    "docs/nexus-engineering-blueprint.json",
+    "docs/nexus-engineering-brief.md",
+    "docs/nexus-project-memory.json",
+    "docs/nexus-project-memory.md",
+    "index.html",
+    "nexus-project.json",
+    "package.json",
+    "public/index.html",
+    "README.md",
+    "src/App.jsx",
+    "src/data/agentImprovements.js",
+    "src/data/demoData.js",
+    "src/lib/supabaseClient.js",
+    "src/main.jsx",
+    "src/styles.css",
+    "supabase/schema.sql",
+    "tests/smoke.test.mjs"
+  ],
+  "updatedAt": "2026-06-05T19:17:39.255Z"
+}
