@@ -1,37 +1,28 @@
-# fullstack clinica odontologica funil leads, cadastro p
+# Odonto Excellence · Ações de Rua
 
-Projeto SaaS full stack criado pelo Agent Nexus.
+Sistema web interno da unidade São Francisco para substituir a operação compartilhada por planilha sem perder a familiaridade do fluxo.
 
-## O que ja vem pronto
+## Entrega
 
-- Interface React/Vite pronta para evoluir.
-- Supabase como banco padrao em `supabase/schema.sql`.
-- Cliente Supabase em `src/lib/supabaseClient.js`.
-- Smoke tests em `tests/smoke.test.mjs`.
-- Preview e ZIP pelo Agent Nexus.
+- 10 ações de rua importadas da planilha original
+- 265 leads importados
+- 8 conversões / Amigo do Peito importadas
+- visão principal em formato de planilha melhorada
+- filtros, pesquisa e edição de status
+- cadastro e edição de leads
+- criação de novas ações
+- módulo de conversões
+- visão de performance da equipe
+- histórico de alterações com nome, data e hora
+- acesso online protegido por código interno da equipe
+- PostgreSQL e health check em `/api/health`
 
-## Rodar
+## Variáveis de ambiente
 
-```bash
-npm install
-npm run dev
-```
+- `DATABASE_URL`
+- `JWT_SECRET`
+- `TEAM_PIN`
 
-## Banco
+## Render
 
-1. Rode o SQL de `supabase/schema.sql` no Supabase.
-2. Copie `.env.example` para `.env.local`.
-3. Preencha as chaves publicas do Supabase.
-
-## Testes
-
-```bash
-npm test
-```
-
-
-## Nexus improvement 2026-06-05T19:17:39.074Z
-
-Eleve o visual para nivel SaaS premium 2026, adicione microinteracoes, CTA claro e mantenha os testes passando.
-
-Files reviewed: README.md, package.json, src/App.jsx, src/styles.css, public/index.html, api/server.js, supabase/schema.sql.
+O serviço recompõe `server.js` a partir de `server.part.00`, `server.part.01` e `server.part.02` durante o build. Os assets web são versionados pré-comprimidos para manter a publicação reproduzível pelo conector.

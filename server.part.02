@@ -1,0 +1,43 @@
+ do paciente é obrigatório.'});
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await client.query(`INSERT INTO conversions(name,effective_date,value,tool,scheduled_by,converted_by,bonus)
+      VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING id,name,effective_date::text AS effective_date,value::float8 AS value,tool,scheduled_by,converted_by,bonus::float8 AS bonus,updated_at`,
+      [name,normalizeText(req.body?.effective_date,10),normalizeMoney(req.body?.value),normalizeText(req.body?.tool,60),normalizeText(req.body?.scheduled_by,80),normalizeText(req.body?.converted_by,80),normalizeMoney(req.body?.bonus)]);
+    await addAudit(client,{entityType:'conversion',entityId:result.rows[0].id,event:'create',actor:req.user.name,before:null,after:result.rows[0]});
+    await client.query('COMMIT');
+    res.status(201).json(result.rows[0]);
+  } catch (error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
+});
+
+app.patch('/api/conversions/:id', auth, async (req, res) => {
+  const id = Number(req.params.id);
+  const allowed=['name','effective_date','value','tool','scheduled_by','converted_by','bonus'];
+  const body={}; for (const key of allowed) if (Object.hasOwn(req.body||{},key)) body[key]=req.body[key];
+  if (!Object.keys(body).length) return res.status(400).json({error:'Nenhuma alteração informada.'});
+  for (const key of ['name','tool','scheduled_by','converted_by']) if (key in body) body[key]=normalizeText(body[key],key==='name'?140:80);
+  if ('effective_date' in body) body.effective_date=normalizeText(body.effective_date,10);
+  if ('value' in body) body.value=normalizeMoney(body.value);
+  if ('bonus' in body) body.bonus=normalizeMoney(body.bonus);
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    const beforeResult=await client.query('SELECT * FROM conversions WHERE id=$1 FOR UPDATE',[id]);
+    if(!beforeResult.rowCount){await client.query('ROLLBACK');return res.status(404).json({error:'Conversão não encontrada.'});}
+    const keys=Object.keys(body), values=keys.map(k=>body[k]); values.push(id);
+    const result=await client.query(`UPDATE conversions SET ${keys.map((k,i)=>`${k}=$${i+1}`).join(',')},updated_at=NOW() WHERE id=$${values.length} RETURNING id,name,effective_date::text AS effective_date,value::float8 AS value,tool,scheduled_by,converted_by,bonus::float8 AS bonus,updated_at`,values);
+    await addAudit(client,{entityType:'conversion',entityId:id,event:'update',actor:req.user.name,before:beforeResult.rows[0],after:result.rows[0]});
+    await client.query('COMMIT'); res.json(result.rows[0]);
+  }catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
+});
+
+app.use('/api', (req,res) => res.status(404).json({ error: 'Rota não encontrada.' }));
+app.use((error, _req, res, _next) => {
+  console.error(error);
+  res.status(500).json({ error: 'Erro interno. A alteração não foi perdida silenciosamente; tente novamente.' });
+});
+app.use((_req,res) => {res.set('Content-Type','text/html; charset=utf-8');res.set('Content-Encoding','gzip');res.send(fs.readFileSync(path.join(__dirname,'public','index.html.gz')));});
+
+await initDatabase();
+app.listen(PORT,'0.0.0.0',()=>console.log(`Odonto Excellence Ações online na porta ${PORT}`));

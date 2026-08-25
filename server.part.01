@@ -1,0 +1,92 @@
+�o Francisco ${display}`;
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await client.query(`INSERT INTO actions(id,name,action_date,location,campaign) VALUES($1,$2,$3,$4,$5) RETURNING id,name,action_date::text AS date,location,campaign,created_at`, [id,name,date,location,'Ação de Rua']);
+    await addAudit(client,{entityType:'action',entityId:id,event:'create',actor:req.user.name,before:null,after:result.rows[0]});
+    await client.query('COMMIT');
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally { client.release(); }
+});
+
+app.post('/api/leads', auth, async (req, res) => {
+  const actionId = normalizeText(req.body?.action_id, 100);
+  const name = normalizeText(req.body?.name, 120);
+  if (!actionId || !name) return res.status(400).json({ error: 'Ação e nome são obrigatórios.' });
+  const phoneRaw = normalizeText(req.body?.phone_raw, 60);
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const action = await client.query('SELECT id FROM actions WHERE id=$1 FOR SHARE',[actionId]);
+    if (!action.rowCount) { await client.query('ROLLBACK'); return res.status(404).json({error:'Ação não encontrada.'}); }
+    const next = await client.query('SELECT COALESCE(MAX(sheet_number),0)+1 AS n FROM leads WHERE action_id=$1',[actionId]);
+    const result = await client.query(`INSERT INTO leads(action_id,sheet_number,name,phone_raw,phone_normalized,captured_by,appointment_note,status,scheduled_by,outcome,outcome_date,value)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+      RETURNING id,action_id,sheet_number,name,phone_raw,phone_normalized,captured_by,appointment_note,status,scheduled_by,outcome,outcome_date::text AS outcome_date,value::float8 AS value,updated_at`,
+      [actionId,next.rows[0].n,name,phoneRaw,digitsOnly(phoneRaw),normalizeText(req.body?.captured_by,80),normalizeText(req.body?.appointment_note,600),normalizeText(req.body?.status,50)||'Novo',normalizeText(req.body?.scheduled_by,80),normalizeText(req.body?.outcome,50),normalizeText(req.body?.outcome_date,10),normalizeMoney(req.body?.value)]);
+    await addAudit(client,{entityType:'lead',entityId:result.rows[0].id,event:'create',actor:req.user.name,before:null,after:result.rows[0]});
+    await client.query('COMMIT');
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally { client.release(); }
+});
+
+app.patch('/api/leads/:id', auth, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) return res.status(400).json({ error: 'Lead inválido.' });
+  const allowed = ['name','phone_raw','captured_by','appointment_note','status','scheduled_by','outcome','outcome_date','value','action_id'];
+  const body = {};
+  for (const key of allowed) if (Object.hasOwn(req.body || {}, key)) body[key] = req.body[key];
+  if (!Object.keys(body).length) return res.status(400).json({ error: 'Nenhuma alteração informada.' });
+
+  if ('name' in body) body.name = normalizeText(body.name,120);
+  if ('phone_raw' in body) body.phone_raw = normalizeText(body.phone_raw,60);
+  if ('captured_by' in body) body.captured_by = normalizeText(body.captured_by,80);
+  if ('appointment_note' in body) body.appointment_note = normalizeText(body.appointment_note,600);
+  if ('status' in body) body.status = normalizeText(body.status,50) || 'Novo';
+  if ('scheduled_by' in body) body.scheduled_by = normalizeText(body.scheduled_by,80);
+  if ('outcome' in body) body.outcome = normalizeText(body.outcome,50);
+  if ('outcome_date' in body) body.outcome_date = normalizeText(body.outcome_date,10);
+  if ('value' in body) body.value = normalizeMoney(body.value);
+  if ('action_id' in body) body.action_id = normalizeText(body.action_id,100);
+  if (!body.name && 'name' in body) return res.status(400).json({error:'Nome não pode ficar vazio.'});
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const beforeResult = await client.query('SELECT * FROM leads WHERE id=$1 FOR UPDATE',[id]);
+    if (!beforeResult.rowCount) { await client.query('ROLLBACK'); return res.status(404).json({error:'Lead não encontrado.'}); }
+    const before = beforeResult.rows[0];
+    if ('action_id' in body) {
+      const exists = await client.query('SELECT 1 FROM actions WHERE id=$1',[body.action_id]);
+      if (!exists.rowCount) { await client.query('ROLLBACK'); return res.status(400).json({error:'Ação inválida.'}); }
+    }
+    const keys = Object.keys(body);
+    const values = keys.map((k) => body[k]);
+    const sets = keys.map((k,i) => `${k}=$${i+1}`);
+    if ('phone_raw' in body) { sets.push(`phone_normalized=$${values.length+1}`); values.push(digitsOnly(body.phone_raw)); }
+    values.push(id);
+    const result = await client.query(`UPDATE leads SET ${sets.join(',')}, updated_at=NOW() WHERE id=$${values.length} RETURNING id,action_id,sheet_number,name,phone_raw,phone_normalized,captured_by,appointment_note,status,scheduled_by,outcome,outcome_date::text AS outcome_date,value::float8 AS value,updated_at`,values);
+    await addAudit(client,{entityType:'lead',entityId:id,event:'update',actor:req.user.name,before,after:result.rows[0]});
+    await client.query('COMMIT');
+    res.json(result.rows[0]);
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally { client.release(); }
+});
+
+app.get('/api/leads/:id/history', auth, async (req, res) => {
+  const id = Number(req.params.id);
+  const result = await pool.query(`SELECT id,event,actor_name,before_data,after_data,created_at FROM audit_logs WHERE entity_type='lead' AND entity_id=$1 ORDER BY created_at DESC LIMIT 100`,[String(id)]);
+  res.json({ history: result.rows });
+});
+
+app.post('/api/conversions', auth, async (req, res) => {
+  const name = normalizeText(req.body?.name,140);
+  if (!name) return res.status(400).json({error:'Nome
