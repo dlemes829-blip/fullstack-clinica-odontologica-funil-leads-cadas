@@ -16,6 +16,7 @@ const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 const DB_API_SECRET = process.env.DB_API_SECRET;
 const PUBLIC_CONTROL_ORIGIN = 'https://odonto-excellence-portal.onrender.com';
+const DEVICE_EMOJIS = ['🦊','🐼','🦉','🐙','🦁','🐧','🐯','🐨','🦝','🐬','🦄','🐸','🐢','🦜','🐳','🦋','🐝','🦖','🐺','🐻'];
 
 for (const [key, value] of Object.entries({ JWT_SECRET, TEAM_PIN, SUPABASE_URL, SUPABASE_KEY, DB_API_SECRET })) {
   if (!value) throw new Error(`${key} não configurada`);
@@ -107,10 +108,14 @@ const digits = (value) => {
   return normalized.length > 11 ? normalized.slice(-11) : normalized;
 };
 const deviceId = (req) => text(req.body?.device_id || req.query?.device_id, 80);
-const deviceAvatar = (id) => id ? `T${crypto.createHash('sha256').update(id).digest('hex').slice(0, 2).toUpperCase()}` : 'T00';
+const deviceAvatar = (id) => {
+  if (!id) return '👤';
+  const seed = Number.parseInt(crypto.createHash('sha256').update(id).digest('hex').slice(0, 8), 16);
+  return DEVICE_EMOJIS[seed % DEVICE_EMOJIS.length];
+};
 const publicActor = (req) => {
   const id = deviceId(req);
-  return id ? `Terminal ${deviceAvatar(id)}` : 'Terminal público';
+  return id ? `Dispositivo ${deviceAvatar(id)}` : 'Dispositivo público';
 };
 
 function auth(req, res, next) {
